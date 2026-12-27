@@ -27,7 +27,7 @@ class LoginController extends Controller
 
         $failed = back()->withInput($request->only('email', 'role', 'remember'));
 
-        $user = User::where('email', $data['email'])->first();
+        $user = User::whereRaw('lower(email) = ?', [mb_strtolower($data['email'])])->first();
 
         // Same message for unknown email and wrong password so emails can't be probed.
         if (! $user || ! Hash::check($data['password'], $user->password)) {
@@ -48,7 +48,7 @@ class LoginController extends Controller
         Auth::login($user, $request->boolean('remember'));
         $request->session()->regenerate();
 
-        return redirect()->intended(route('home'));
+        return redirect()->intended(route('dashboard'));
     }
 
     public function destroy(Request $request): RedirectResponse

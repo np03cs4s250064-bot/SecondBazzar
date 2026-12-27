@@ -20,6 +20,9 @@ class RegisterController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        // Emails are not case-sensitive: store them in lower case.
+        $request->merge(['email' => mb_strtolower(trim((string) $request->input('email')))]);
+
         $data = $request->validate([
             'role'     => ['required', 'in:buyer,seller,rider'],
             'name'     => ['required', 'string', 'max:100'],
