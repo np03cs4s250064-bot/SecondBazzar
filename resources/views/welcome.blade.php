@@ -2,20 +2,18 @@
     $tag = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></svg>';
     $image = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
 
-    $categories = [['Phones', '📱'], ['Laptops', '💻'], ['Fashion', '👕'], ['Furniture', '🛋️'], ['Books', '📚'], ['Sports', '🚲']];
-
     // Sample data until the listings module is built.
     $listings = [
         ['Samsung Galaxy S21', 'Kathmandu · Like new', 'Rs 42,000', 'Phones'],
         ['HP Pavilion 15', 'Lalitpur · Good', 'Rs 58,500', 'Laptops'],
-        ['Leather Jacket', 'Bhaktapur · Good', 'Rs 4,200', 'Fashion'],
-        ['Wooden Study Desk', 'Kathmandu · Fair', 'Rs 6,800', 'Furniture'],
+        ['iPhone 12', 'Pokhara · Good', 'Rs 65,000', 'Phones'],
+        ['Dell Inspiron 14', 'Kathmandu · Fair', 'Rs 46,000', 'Laptops'],
     ];
 
     $auctions = [
-        ['Canon EOS 1500D', '02h 14m', 'Rs 35,000', 'Rs 28,000', 9],
-        ['Mountain Bike', '05h 40m', 'Rs 22,000', 'Rs 18,500', 6],
-        ['Acoustic Guitar', '09h 05m', 'Rs 9,500', 'Rs 7,000', 12],
+        ['MacBook Air M1', '02h 14m', 'Rs 85,000', 'Rs 72,000', 9],
+        ['OnePlus 9 Pro', '05h 40m', 'Rs 52,000', 'Rs 44,000', 6],
+        ['Lenovo ThinkPad T480', '09h 05m', 'Rs 48,000', 'Rs 40,000', 12],
     ];
 
     $steps = [
@@ -41,7 +39,6 @@
     <div class="wrap">
         <a href="{{ route('home') }}" class="logo"><i>{!! $tag !!}</i> SecondBazzar</a>
         <nav class="nav-links">
-            <a href="#categories">Categories</a>
             <a href="#fresh">Fresh finds</a>
             <a href="#auctions">Auctions</a>
             <a href="#how">How it works</a>
@@ -49,6 +46,7 @@
         </nav>
         <div class="nav-actions">
             @auth
+                <a href="{{ route('dashboard') }}" class="btn btn-ghost btn-sm">Dashboard</a>
                 <span>Hi, {{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
@@ -69,33 +67,19 @@
             <h1>Buy and sell pre-loved items, <span>the easy way.</span></h1>
             <p class="lead">Find great deals near you, or turn the things you no longer use into cash. Safe, simple and local.</p>
             <form class="search" action="#" onsubmit="return false">
-                <input type="text" placeholder="Search phones, laptops, furniture..." aria-label="Search">
+                <input type="text" placeholder="Search phones and laptops..." aria-label="Search">
                 <button class="btn btn-primary" type="submit">Search</button>
             </form>
             <div class="chips">
-                @foreach (['Phones', 'Laptops', 'Furniture', 'Bikes', 'Books'] as $chip)
+                @foreach (['Phones', 'Laptops'] as $chip)
                     <a href="#fresh">{{ $chip }}</a>
                 @endforeach
             </div>
         </div>
         <div class="hero-card">
             <div class="img">{!! $image !!}</div>
-            <h4>Vintage Film Camera</h4>
-            <span class="price">Rs 12,500</span>
-        </div>
-    </div>
-</section>
-
-<section id="categories">
-    <div class="wrap">
-        <div class="head">
-            <div><span class="eyebrow">Browse</span><h2 class="title">Shop by category</h2><p class="sub">Everything you need, second hand.</p></div>
-            <a class="more" href="#fresh">See all categories →</a>
-        </div>
-        <div class="cats">
-            @foreach ($categories as [$name, $icon])
-                <a href="#fresh" class="cat"><i>{{ $icon }}</i>{{ $name }}</a>
-            @endforeach
+            <h4>Samsung Galaxy A52</h4>
+            <span class="price">Rs 31,500</span>
         </div>
     </div>
 </section>
@@ -106,7 +90,7 @@
             <div><span class="eyebrow">Just listed</span><h2 class="title">Fresh finds near you</h2><p class="sub">New listings from sellers in your area.</p></div>
         </div>
         <div class="tabs" role="tablist">
-            @foreach (['All', 'Phones', 'Fashion', 'Home'] as $i => $t)
+            @foreach (['All', 'Phones', 'Laptops'] as $i => $t)
                 <button type="button" class="{{ $i === 0 ? 'on' : '' }}">{{ $t }}</button>
             @endforeach
         </div>
@@ -198,7 +182,7 @@
                 <a href="{{ route('home') }}" class="logo"><i>{!! $tag !!}</i> SecondBazzar</a>
                 <p>The friendly marketplace for pre-loved items near you.</p>
             </div>
-            <div><h6>Marketplace</h6><a href="#fresh">Browse</a><a href="#auctions">Auctions</a><a href="#categories">Categories</a></div>
+            <div><h6>Marketplace</h6><a href="#fresh">Browse</a><a href="#auctions">Auctions</a></div>
             <div><h6>Company</h6><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#">About us</a></div>
             <div><h6>Account</h6><a href="{{ route('login') }}">Log in</a><a href="{{ route('register') }}">Sign up</a><a href="#">Help</a></div>
         </div>

@@ -15,7 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Admins can't self-register, so create one here. Change this password after first login.
+        User::updateOrCreate(
+            ['email' => 'admin@secondbazzar.test'],
+            ['name' => 'Admin', 'password' => 'Admin@12345', 'role' => 'admin']
+        )->forceFill(['email_verified_at' => now()])->save();
 
         User::factory()->create([
             'name' => 'Test User',

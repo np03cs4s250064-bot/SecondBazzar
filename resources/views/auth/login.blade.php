@@ -24,7 +24,7 @@
     <div class="field">
         <span class="label">Log in as</span>
         <div class="role-toggle tabs">
-            @foreach (['buyer' => 'Buyer', 'seller' => 'Seller', 'rider' => 'Rider'] as $value => $label)
+            @foreach (['buyer' => 'Buyer', 'seller' => 'Seller', 'rider' => 'Delivery'] as $value => $label)
                 <label>
                     <input type="radio" name="role" value="{{ $value }}" @checked(old('role', 'buyer') === $value)>
                     <span>{{ $label }}</span>
@@ -60,7 +60,7 @@
             <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
             <span>Remember me</span>
         </label>
-        <a href="#">Forgot password?</a>
+        <a href="{{ route('password.request') }}">Forgot password?</a>
     </div>
 
     <button type="submit" class="btn-primary" data-loading="Logging in...">Log in</button>
